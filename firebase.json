@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": "wedding-quiz",
+    "ignore": ["firebase.json", "README.md", "**/.*"],
+    "headers": [
+      { "source": "**/*.@(html|js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
