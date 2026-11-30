@@ -11,7 +11,7 @@ Layar proyektor menampilkan soal, tamu menjawab dari HP lewat scan QR, dan ranki
 
 ## 0. Coba dulu (mode demo, tanpa setup)
 
-1. Buka link GitHub Pages (atau `index.html`) lewat Chrome di laptop.
+1. Buka https://wedding-quiz-57d13.web.app lewat Chrome di laptop.
 2. Edit nama pengantin dan soal, lalu klik **ルームを作成して開始**.
 3. Di layar lobby, klik **こちらのリンク** untuk membuka "HP tamu" di tab lain. Setiap tab dihitung sebagai satu tamu.
 
@@ -51,14 +51,13 @@ window.FIREBASE_CONFIG = null;
 
 dengan config milikmu (**pastikan ada `databaseURL`**). Setelah itu klik **Commit changes**.
 
-## 3. Aktifkan GitHub Pages (sekali saja)
+## 3. Alamat web app
 
-1. Di repo `WEB-APP-REPO`, buka **Settings → Pages**.
-2. Di bagian **Source**, pilih **Deploy from a branch**, lalu Branch: **main**, folder **/ (root)**, dan klik **Save**.
-3. Tunggu 1–2 menit. Link aplikasinya akan muncul di halaman itu, misalnya `https://<username>.github.io/WEB-APP-REPO/wedding-quiz/`.
+**https://wedding-quiz-57d13.web.app**
 
-> QR code di layar lobby otomatis mengarah ke link ini. Setiap kali `config.js` atau `index.html` diubah, situs ikut ter-update dalam 1–2 menit.
-> GitHub Pages gratis hanya untuk repo **public**. Soal dan nama tamu tidak disimpan di repo, hanya di browser dan Firebase.
+Situs ini di-deploy otomatis ke Firebase Hosting oleh GitHub Actions (`.github/workflows/firebase-hosting.yml`) setiap kali isi folder `wedding-quiz/` berubah. Status deploy bisa dilihat di tab **Actions**.
+
+> QR code di layar lobby otomatis mengarah ke alamat yang sedang dibuka. Karena itu, selalu buka kuisnya dari link di atas.
 
 ---
 
