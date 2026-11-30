@@ -55,7 +55,7 @@ dengan config milikmu (**pastikan ada `databaseURL`**). Setelah itu klik **Commi
 
 1. Di repo `WEB-APP-REPO`, buka **Settings → Pages**.
 2. Di bagian **Source**, pilih **Deploy from a branch**, lalu Branch: **main**, folder **/ (root)**, dan klik **Save**.
-3. Tunggu 1–2 menit. Link aplikasinya akan muncul di halaman itu, misalnya `https://renoows.github.io/WEB-APP-REPO/wedding-quiz/`.
+3. Tunggu 1–2 menit. Link aplikasinya akan muncul di halaman itu, misalnya `https://<username>.github.io/WEB-APP-REPO/wedding-quiz/`.
 
 > QR code di layar lobby otomatis mengarah ke link ini. Setiap kali `config.js` atau `index.html` diubah, situs ikut ter-update dalam 1–2 menit.
 > GitHub Pages gratis hanya untuk repo **public**. Soal dan nama tamu tidak disimpan di repo, hanya di browser dan Firebase.

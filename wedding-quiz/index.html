@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf9f5">
-<title>Wedding Quiz</title>
+<title>Thuta &amp; Hmone · Wedding Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2646,7 +2646,7 @@ const SAMPLE = [
   {type:'poll', time:20, text:'お二人はどんな家庭を築くと思いますか？', choices:['笑顔あふれる家庭','美味しいごはんの家庭','冒険いっぱいの家庭','穏やかで優しい家庭'], correct:null}
 ];
 const defaultConfig = () => ({
-  groom:'Kenta', bride:'Misaki', title:'ウェディングクイズ',
+  groom:'Thuta', bride:'Hmone', title:'ウェディングクイズ',
   message:'本日はご列席いただき、誠にありがとうございます。\nこれからも二人をどうぞよろしくお願いいたします。',
   questions: JSON.parse(JSON.stringify(SAMPLE))
 });
@@ -2663,6 +2663,9 @@ else Host();
    ===================================================================== */
 function Host(){
   let cfg = store.get('wq-config', null) || defaultConfig();
+  if(cfg.groom==='Kenta' && cfg.bride==='Misaki'){ cfg.groom='Thuta'; cfg.bride='Hmone'; store.set('wq-config', cfg); }
+  const setTitle = () => { document.title = `${cfg.groom} & ${cfg.bride} · Wedding Quiz`; };
+  setTitle();
   const save = () => store.set('wq-config', cfg);
   let hs = null; // live session
   let connected = Backend.kind==='local';
@@ -2754,7 +2757,7 @@ function Host(){
   function bindSetup(){
     app.oninput = e => {
       const t = e.target;
-      if(t.dataset.cf){ cfg[t.dataset.cf] = t.value; save(); return; }
+      if(t.dataset.cf){ cfg[t.dataset.cf] = t.value; save(); setTitle(); return; }
       const card = t.closest('.qcard'); if(!card) return;
       const q = cfg.questions[+card.dataset.i];
       if(t.dataset.qf==='text') q.text = t.value;
@@ -2906,7 +2909,6 @@ function Host(){
         <div class="qr-card">
           <div class="qr">${qrSVG(url)}</div>
           <div class="room">ROOM <b>${esc(hs.room)}</b></div>
-          <div class="url">${esc(url)}</div>
         </div>
       </div>
       <div class="guests">
@@ -3074,7 +3076,7 @@ function Player(room){
 
   Backend.on(`rooms/${room}/meta`, m => {
     if(!m){ app.innerHTML = `<div class="p-wrap"><div class="p-center"><div class="p-big ja" style="font-size:22px">ルームが見つかりません</div><p class="p-lead">QRコードをもう一度読み取ってください。</p></div></div>`; return; }
-    P.meta = m; render(true);
+    P.meta = m; document.title = `${m.groom} & ${m.bride} · Wedding Quiz`; render(true);
   });
   Backend.on(`rooms/${room}/state`, s => { P.state=s; render(); });
   Backend.on(`rooms/${room}/scores`, s => { P.scores=s||{}; if(P.state && ['reveal','board','final'].includes(P.state.phase)) render(true); });
