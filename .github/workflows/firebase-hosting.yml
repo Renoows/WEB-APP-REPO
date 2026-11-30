@@ -16,7 +16,7 @@ jobs:
     env:
       HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Secret belum diisi
         if: env.HAS_KEY != 'true'
         run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT belum diisi, deploy dilewati."
