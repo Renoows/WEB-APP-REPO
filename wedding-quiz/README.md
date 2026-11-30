@@ -89,3 +89,9 @@ Urutannya: Lobby (tamu scan QR) → Soal → Jawaban benar dan grafik → Rankin
 
 - Firebase gratis (Spark) melayani **maks. 100 koneksi bersamaan**. Untuk 68 tamu dan 1 laptop host masih cukup. Minta tamu memakai satu HP saja per orang.
 - Setelah acara selesai, hapus data di Realtime Database (klik `rooms` → 🗑) atau hapus seluruh project.
+
+## Catatan deploy (Firebase Hosting)
+
+- Deploy otomatis memakai service account `github-deploy@trusty-art-516304-f9.iam.gserviceaccount.com` (kuncinya ada di secret repo `FIREBASE_SERVICE_ACCOUNT`).
+- Akun itu harus punya role berikut **di project `wedding-quiz-57d13`**, bukan di project lain: Firebase Hosting Admin, API Keys Viewer, Service Usage Consumer.
+- Untuk deploy manual: buka **Actions**, pilih **Deploy Wedding Quiz to Firebase Hosting**, lalu klik **Run workflow**.
