@@ -32,3 +32,6 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           projectId: wedding-quiz-57d13
+      - name: Link situs
+        if: success() && env.HAS_KEY == 'true'
+        run: echo "### ✅ Online di https://wedding-quiz-57d13.web.app" >> "$GITHUB_STEP_SUMMARY"
