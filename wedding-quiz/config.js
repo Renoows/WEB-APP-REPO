@@ -1,17 +1,12 @@
 /*
   Firebase の設定 / Konfigurasi Firebase
   ------------------------------------------------------------
-  Tempel isi firebaseConfig dari Firebase Console di bawah ini.
-  Selama masih kosong (null), aplikasi berjalan dalam "mode demo"
-  (hanya bisa dites di satu browser, tamu belum bisa ikut dari HP).
-
-  Contoh:
-  window.FIREBASE_CONFIG = {
-    apiKey: "AIza....",
-    authDomain: "wedding-quiz-xxxx.firebaseapp.com",
-    databaseURL: "https://wedding-quiz-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "wedding-quiz-xxxx",
-    appId: "1:...:web:..."
-  };
+  databaseURL sudah diisi dari project Firebase "wedding-quiz-57d13".
+  Kalau nanti koneksi bermasalah, tempel config lengkap (apiKey, appId, dll.)
+  dari Firebase Console → Project settings → Your apps.
+  Set ke null untuk kembali ke "mode demo".
 */
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  databaseURL: "https://wedding-quiz-57d13-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "wedding-quiz-57d13"
+};
